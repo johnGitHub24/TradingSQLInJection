@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TradingSQLInJection — OWASP（Open Worldwide Application Security Project）Security Demo Lab</title>
+  <style>
+    :root {
+      --bg:#0f1419; --panel:#1a2332; --text:#e7ecf3; --muted:#9aa7b8;
+      --vuln:#c45c26; --secure:#2a9d8f; --line:#2c3a4f; --accent:#7eb6ff;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:"Segoe UI","Noto Sans TC",sans-serif; color:var(--text);
+      background:radial-gradient(1200px 600px at 10% -10%, #1e3a5f 0%, var(--bg) 55%);
+      min-height:100vh;
+    }
+    header {
+      position:sticky; top:0; z-index:20; backdrop-filter:blur(8px);
+      background:rgba(15,20,25,.92); border-bottom:1px solid var(--line);
+      padding:.75rem 1.25rem; display:flex; flex-wrap:wrap; gap:.75rem 1rem; align-items:center;
+    }
+    header .brand { font-weight:700; letter-spacing:.02em; }
+    nav a {
+      color:var(--accent); text-decoration:none; font-size:.92rem; margin-right:.85rem;
+    }
+    nav a:hover { text-decoration:underline; }
+    main { max-width:980px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1 { font-size:1.7rem; margin:0 0 .35rem; }
+    .sub { color:var(--muted); margin-bottom:1rem; line-height:1.5; }
+    .warn {
+      border-left:4px solid var(--vuln); background:rgba(196,92,38,.12);
+      padding:.75rem 1rem; margin-bottom:1.25rem; color:#f0c3a8;
+    }
+    .demo-entry {
+      display:flex; flex-wrap:wrap; gap:.5rem .75rem; margin-bottom:1.25rem;
+      padding:.85rem 1rem; background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    }
+    .demo-entry a {
+      color:#fff; background:#243447; border:1px solid var(--line); border-radius:6px;
+      padding:.35rem .7rem; text-decoration:none; font-size:.88rem;
+    }
+    .demo-entry a.primary { background:#1f6feb; border-color:#1f6feb; }
+    .grid { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+    .panel {
+      background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1rem;
+    }
+    .panel h2 { margin:0 0 .4rem; font-size:1rem; }
+    .panel p { margin:.25rem 0; color:var(--muted); font-size:.88rem; line-height:1.45; }
+    .panel a { color:var(--accent); }
+    .tags span {
+      display:inline-block; font-size:.72rem; border-radius:4px; padding:.1rem .35rem;
+      margin-right:.25rem; background:#0d1218; border:1px solid var(--line); color:#c9d4e3;
+    }
+    .try { margin-top:1.25rem; }
+    label { display:block; font-size:.85rem; color:var(--muted); margin-bottom:.3rem; }
+    input[type=text] {
+      width:100%; padding:.55rem .7rem; border-radius:6px; border:1px solid var(--line);
+      background:#0d1218; color:var(--text);
+    }
+    .actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
+    button {
+      border:0; border-radius:6px; padding:.5rem .9rem; font-weight:600; cursor:pointer; color:#fff;
+    }
+    .btn-vuln { background:var(--vuln); }
+    .btn-secure { background:var(--secure); }
+    pre {
+      margin:.75rem 0 0; padding:.85rem; background:#0d1218; border-radius:6px;
+      overflow:auto; font-size:.82rem; min-height:4rem; white-space:pre-wrap; word-break:break-word;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">TradingSQLInJection</div>
+  <nav aria-label="教學導航">
+    <a href="/docs/glossary.html" data-testid="nav-glossary">名詞小辭典</a>
+    <a href="/docs/使用介紹.html" data-testid="nav-usage">使用介紹</a>
+    <a href="/docs/案例說明.html" data-testid="nav-cases">案例說明</a>
+    <a href="/manual/操作手冊.html" data-testid="nav-manual">操作手冊</a>
+    <a href="/swagger-ui.html" data-testid="nav-swagger">Swagger</a>
+  </nav>
+</header>
+<main>
+  <h1>OWASP Security Demo Lab</h1>
+  <p class="sub"><strong>OWASP</strong>＝Open Worldwide Application Security Project（開放全球應用程式安全專案；舊稱 Open Web Application Security Project）· Java / Spring Boot · 十議題 Vulnerable vs Secure · 埠 8100</p>
+  <div class="warn">刻意保留漏洞版本，僅本機隔離執行，使用虛構資料，不要部署到公開網路。</div>
+
+  <div class="demo-entry" data-eos-demo-entry="true" data-testid="demo-entry">
+    <a class="primary" href="/docs/glossary.html">名詞小辭典</a>
+    <a href="/docs/使用介紹.html">使用介紹</a>
+    <a href="/docs/案例說明.html">案例說明（五階段）</a>
+    <a href="/manual/操作手冊.html">截圖操作手冊</a>
+    <a href="/swagger-ui.html">Swagger</a>
+    <a href="/h2-console">H2</a>
+    <a href="/actuator/health">health</a>
+  </div>
+
+  <div class="grid" data-testid="case-grid">
+    <article class="panel" data-testid="card-sqli" id="card-sqli">
+      <h2>SQL Injection</h2>
+      <div class="tags"><span>CWE-89</span><span>SQLI-001～003</span></div>
+      <p>字串拼接 vs PreparedStatement。注入：<code>admin' OR '1'='1</code></p>
+      <p><a href="/api/vulnerable/users?username=admin">vulnerable</a> · <a href="/api/secure/users?username=admin">secure</a> · <a href="/docs/案例說明.html#sqli">說明</a></p>
+    </article>
+    <article class="panel" data-testid="card-xss" id="card-xss">
+      <h2>XSS</h2>
+      <div class="tags"><span>CWE-79</span><span>XSS-001／002</span></div>
+      <p>反射未編碼 HTML vs htmlEscape。</p>
+      <p><a href="/api/vulnerable/xss?q=%3Cscript%3E">vulnerable</a> · <a href="/api/secure/xss?q=%3Cscript%3E">secure</a> · <a href="/docs/案例說明.html#xss">說明</a></p>
+    </article>
+    <article class="panel" data-testid="card-csrf" id="card-csrf">
+      <h2>CSRF</h2>
+      <div class="tags"><span>CWE-352</span><span>CSRF-001／002</span></div>
+      <p>轉帳無 Token vs <code>X-CSRF-TOKEN</code>。</p>
+      <p>見案例說明 · Swagger POST transfer</p>
+    </article>
+    <article class="panel" data-testid="card-idor" id="card-idor">
+      <h2>IDOR／BOLA</h2>
+      <div class="tags"><span>CWE-639</span><span>IDOR-001／002</span></div>
+      <p>改訂單 ID 讀他人資料；Secure 驗擁有者。</p>
+      <p><a href="/api/vulnerable/orders/102">orders/102</a> · <a href="/docs/案例說明.html#idor">說明</a></p>
+    </article>
+    <article class="panel" data-testid="card-auth" id="card-auth">
+      <h2>Broken Auth</h2>
+      <div class="tags"><span>CWE-287</span><span>AUTH-001／002</span></div>
+      <p>弱密碼 <code>password</code>／可預測 Token。</p>
+      <p><a href="/docs/案例說明.html#auth">說明</a></p>
+    </article>
+    <article class="panel" data-testid="card-bac" id="card-bac">
+      <h2>Access Control</h2>
+      <div class="tags"><span>CWE-285</span><span>BAC-001／002</span></div>
+      <p>管理 secrets 無角色 vs 需 ADMIN。</p>
+      <p><a href="/api/vulnerable/admin/secrets">vulnerable secrets</a></p>
+    </article>
+    <article class="panel" data-testid="card-ssrf" id="card-ssrf">
+      <h2>SSRF</h2>
+      <div class="tags"><span>CWE-918</span><span>SSRF-001／002</span></div>
+      <p>任意 URL 抓取 vs 白名單 health。</p>
+      <p><a href="/docs/案例說明.html#ssrf">說明</a></p>
+    </article>
+    <article class="panel" data-testid="card-path" id="card-path">
+      <h2>Path Traversal</h2>
+      <div class="tags"><span>CWE-22</span><span>PATH-001／002</span></div>
+      <p><code>../</code> 出界 vs 路徑 jail。</p>
+      <p><a href="/docs/案例說明.html#path">說明</a></p>
+    </article>
+    <article class="panel" data-testid="card-cmd" id="card-cmd">
+      <h2>Command Injection</h2>
+      <div class="tags"><span>CWE-78</span><span>CMD-001／002</span></div>
+      <p>shell 串接 vs 白名單。</p>
+      <p><a href="/docs/案例說明.html#cmd">說明</a></p>
+    </article>
+    <article class="panel" data-testid="card-sde" id="card-sde">
+      <h2>Sensitive Data</h2>
+      <div class="tags"><span>CWE-200</span><span>SDE-001／002</span></div>
+      <p>明文密碼 vs 遮罩 <code>***</code>。</p>
+      <p><a href="/api/vulnerable/profile?username=admin">vulnerable profile</a> · <a href="/api/secure/profile?username=admin">secure</a></p>
+    </article>
+  </div>
+
+  <section class="panel try" data-testid="sqli-try">
+    <h2>動手：SQL Injection 對照</h2>
+    <label for="username">username（可改成注入字串）</label>
+    <input id="username" data-testid="input-username" type="text" value="admin' OR '1'='1" spellcheck="false" />
+    <div class="actions">
+      <button class="btn-vuln" type="button" id="btnVuln" data-testid="btn-vuln">呼叫 Vulnerable</button>
+      <button class="btn-secure" type="button" id="btnSecure" data-testid="btn-secure">呼叫 Secure</button>
+    </div>
+    <p class="sub">預期：Vulnerable 回 3 筆；Secure 回空陣列。</p>
+    <pre id="out" data-testid="out">尚未呼叫</pre>
+  </section>
+</main>
+<script>
+  const out = document.getElementById('out');
+  const input = document.getElementById('username');
+  async function callApi(path) {
+    const url = path + '?username=' + encodeURIComponent(input.value);
+    out.textContent = '請求中…\n' + url;
+    try {
+      const res = await fetch(url);
+      const text = await res.text();
+      let body; try { body = JSON.stringify(JSON.parse(text), null, 2); } catch { body = text; }
+      out.textContent = res.status + ' ' + res.statusText + '\n' + url + '\n\n' + body;
+    } catch (e) { out.textContent = '失敗：' + e; }
+  }
+  document.getElementById('btnVuln').addEventListener('click', () => callApi('/api/vulnerable/users'));
+  document.getElementById('btnSecure').addEventListener('click', () => callApi('/api/secure/users'));
+</script>
+</body>
+</html>

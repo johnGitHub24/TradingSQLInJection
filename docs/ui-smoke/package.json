@@ -1,0 +1,7 @@
+{
+  "name": "trading-sqli-ui-smoke",
+  "private": true,
+  "dependencies": {
+    "puppeteer": "24.42.0"
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradingSQLInJection — 使用介紹</title>
+  <style>
+    :root { --bg:#0f1419; --card:#1a2332; --line:#2d3a4f; --text:#e6edf3; --muted:#8b9cb3; --accent:#3d9cf0; }
+    body { margin:0; font-family:"Segoe UI","Noto Sans TC",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:860px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
+    h1,h2 { color:#fff; }
+    .sub,.muted { color:var(--muted); }
+    a { color:#58a6ff; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; margin:1rem 0; }
+    code, pre { background:#0b121c; border:1px solid var(--line); border-radius:6px; }
+    code { padding:.1rem .35rem; }
+    pre { padding:.85rem; overflow:auto; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { border:1px solid var(--line); padding:.45rem .55rem; text-align:left; }
+    th { background:#122033; color:var(--accent); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>使用介紹</h1>
+  <p class="sub">權威 Markdown：<code>docs/使用介紹.md</code></p>
+  <p><a href="/">← 回首頁</a> · <a href="/docs/glossary.html" data-testid="nav-glossary">名詞小辭典</a> · <a href="/docs/案例說明.html">案例說明</a> · <a href="/manual/操作手冊.html">操作手冊</a></p>
+
+  <div class="card">
+    <h2>這是什麼</h2>
+    <p>本機 <strong>OWASP（Open Worldwide Application Security Project／開放全球應用程式安全專案）</strong> Security Demo Lab：每個議題都有 <strong>Vulnerable</strong> 與 <strong>Secure</strong> 兩條 API，練習發現→分析→修補→證明。</p>
+    <p class="muted">僅本機虛構資料。禁止部署公開網路。</p>
+  </div>
+
+  <div class="card">
+    <h2>三分鐘上手</h2>
+    <pre>.\scripts\check.ps1
+.\gradlew.bat bootRun
+# 開啟 http://localhost:8100/</pre>
+    <table>
+      <tr><th>連結</th><th>用途</th></tr>
+      <tr><td><a href="/docs/glossary.html">名詞小辭典</a></td><td>詞彙白話</td></tr>
+      <tr><td><a href="/docs/案例說明.html">案例說明</a></td><td>十案五階段</td></tr>
+      <tr><td><a href="/manual/操作手冊.html">操作手冊</a></td><td>截圖導覽</td></tr>
+      <tr><td><a href="/swagger-ui.html">Swagger</a></td><td>試 API</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>建議學習順序</h2>
+    <ol>
+      <li>名詞小辭典</li>
+      <li>案例說明 → SQL Injection</li>
+      <li>首頁／Swagger 對打 Vulnerable／Secure</li>
+      <li><code>docs/testing.md</code> Case 與測試證明</li>
+      <li><code>.\docs\scan\run-scan-hints.ps1</code></li>
+      <li><code>.\docs\run-release-gate.ps1</code></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>驗證</h2>
+    <table>
+      <tr><th>層</th><th>指令</th><th>訊號</th></tr>
+      <tr><td>Pure</td><td><code>.\scripts\check.ps1</code></td><td>check OK</td></tr>
+      <tr><td>Runtime</td><td><code>.\docs\run-release-gate.ps1 -SkipCheck</code></td><td>ALL_RELEASE_GATE_OK</td></tr>
+      <tr><td>手冊</td><td><code>.\docs\run-manual.ps1</code></td><td>/manual/操作手冊.html</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

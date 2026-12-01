@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>TradingSQLInJection 操作手冊</title>
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#26384a;--fg:#e6edf3;--muted:#8b9cb3;--acc:#4da3ff;--red:#ff3b30}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 "Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}a{color:var(--acc)}code{background:#0b1218;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.muted{color:var(--muted)}nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 20px}
+table.acc{border-collapse:collapse;width:100%;margin:8px 0 20px}table.acc td,table.acc th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+#overview{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0}
+.ov-chapter{border:1px dashed var(--line);border-radius:10px;padding:10px}.ov-ch-title{font-weight:700;margin-bottom:8px}
+.ov-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ov-arrow,.ov-down{color:var(--acc);font-weight:700}
+.ov-node{display:flex;flex-direction:column;width:170px;background:#0b1218;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--fg);font-size:13px}
+.ov-node img{width:100%;height:96px;object-fit:cover;object-position:top}.ov-node span{padding:4px 8px}
+.chapter>h2{border-left:5px solid var(--acc);padding-left:10px;margin-top:40px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:18px 0}
+.step .no{background:var(--acc);color:#04111f;border-radius:6px;padding:0 8px;margin-right:8px}
+.shot img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+ol.callouts{list-style:none;padding:0}ol.callouts li{margin:6px 0;display:flex;gap:8px}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;text-align:center;line-height:24px}
+.case{display:inline-block;background:#0b1218;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:12px}
+footer{color:var(--muted);border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
+</style></head><body><div class="wrap">
+<header><h1>TradingSQLInJection 操作手冊</h1><p class="muted">OWASP（Open Worldwide Application Security Project／開放全球應用程式安全專案）Security Demo Lab — 教學入口／案例卡／SQLI 對照（自動截圖）</p>
+<p class="muted">2026/12/1 14:20:52 · <code>http://localhost:8100</code> · <code>docs/run-manual.ps1</code></p></header>
+<h2>前置條件</h2><table class="acc"><tr><th>項目</th><th>值</th><th>說明</th></tr><tr><td>網址</td><td><code>http://localhost:8100/</code></td><td>Gradle bootRun（勿綠箭頭）</td></tr><tr><td>文件</td><td><code>名詞小辭典／使用介紹／案例說明</code></td><td>首頁導航與 Demo 入口</td></tr><tr><td>驗證</td><td><code>check.ps1 + Release Gate</code></td><td>手冊不進 check</td></tr></table>
+<section id="overview"><h2>導覽圖</h2><p class="muted">點縮圖跳步驟。</p><div class="ov-chapter"><div class="ov-ch-title">1. 開始：教學入口</div><div class="ov-steps"><a class="ov-node" href="#step-overview"><img src="shots/01-overview.png" alt=""><span><b>1.1</b> 首頁：教學導航與 Demo 入口</span></a></div></div><div class="ov-down">↓</div><div class="ov-chapter"><div class="ov-ch-title">2. 名詞與案例說明</div><div class="ov-steps"><a class="ov-node" href="#step-glossary"><img src="shots/02-glossary.png" alt=""><span><b>2.1</b> 名詞小辭典：資安詞彙白話</span></a><span class="ov-arrow">→</span><a class="ov-node" href="#step-cases"><img src="shots/03-cases.png" alt=""><span><b>2.2</b> 案例說明：五階段結構</span></a></div></div><div class="ov-down">↓</div><div class="ov-chapter"><div class="ov-ch-title">3. SQL Injection 動手對照</div><div class="ov-steps"><a class="ov-node" href="#step-cards"><img src="shots/04-cards.png" alt=""><span><b>3.1</b> 首頁案例卡：十議題一覽</span></a><span class="ov-arrow">→</span><a class="ov-node" href="#step-sqli-try"><img src="shots/05-sqli-try.png" alt=""><span><b>3.2</b> 動手：Vulnerable 注入 vs Secure 參數化</span></a></div></div></section>
+<nav class="toc"><h2>目錄</h2><ol><li><a href="#ch-start">1. 開始：教學入口</a><ol><li><a href="#step-overview">1.1 首頁：教學導航與 Demo 入口</a></li></ol></li><li><a href="#ch-docs">2. 名詞與案例說明</a><ol><li><a href="#step-glossary">2.1 名詞小辭典：資安詞彙白話</a></li><li><a href="#step-cases">2.2 案例說明：五階段結構</a></li></ol></li><li><a href="#ch-lab">3. SQL Injection 動手對照</a><ol><li><a href="#step-cards">3.1 首頁案例卡：十議題一覽</a></li><li><a href="#step-sqli-try">3.2 動手：Vulnerable 注入 vs Secure 參數化</a></li></ol></li></ol></nav>
+<section class="chapter" id="ch-start"><h2>1. 開始：教學入口</h2><article class="step" id="step-overview">
+  <h3><span class="no">1.1</span>首頁：教學導航與 Demo 入口</h3>
+  <p class="purpose">先找到教學文件，再動手打 API。</p>
+  <a class="shot" href="shots/01-overview.png" target="_blank"><img src="shots/01-overview.png" alt="首頁：教學導航與 Demo 入口" loading="lazy"></a>
+  <div class="cols"><div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>名詞小辭典（連結列最前）</li><li><span class="num">2</span>使用介紹</li><li><span class="num">3</span>案例說明（十案五階段）</li><li><span class="num">4</span>本操作手冊</li><li><span class="num">5</span>Demo 入口卡：文件／Swagger／H2</li></ol></div>
+  <div><h4>操作步驟</h4><ol><li>開啟 http://localhost:8100/</li><li>確認頂欄與 Demo 入口</li><li>需要時點「名詞小辭典」</li></ol><h4>預期結果</h4><p>首頁載入；nav-glossary／demo-entry 可見。</p>
+  <h4>API／案例</h4><p><code>GET /</code></p><p><span class="case">DASH-DOC</span></p></div></div></article></section>
+<section class="chapter" id="ch-docs"><h2>2. 名詞與案例說明</h2><article class="step" id="step-glossary">
+  <h3><span class="no">2.1</span>名詞小辭典：資安詞彙白話</h3>
+  <p class="purpose">面試與實作前先對齊詞彙（SQLI、BOLA、SSRF…）。</p>
+  <a class="shot" href="shots/02-glossary.png" target="_blank"><img src="shots/02-glossary.png" alt="名詞小辭典：資安詞彙白話" loading="lazy"></a>
+  <div class="cols"><div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>名詞小辭典標題</li><li><span class="num">2</span>名詞／白話／使用範本三欄</li></ol></div>
+  <div><h4>操作步驟</h4><ol><li>點首頁「名詞小辭典」</li><li>掃過 SQL Injection／PreparedStatement／BOLA</li></ol><h4>預期結果</h4><p>表格含 SQL Injection、CSRF、SSRF 等列。</p>
+  <h4>API／案例</h4><p><code>GET /docs/glossary.html</code></p><p><span class="case">DASH-DOC</span></p></div></div></article>
+<article class="step" id="step-cases">
+  <h3><span class="no">2.2</span>案例說明：五階段結構</h3>
+  <p class="purpose">每個弱點都用同一套五階段敘事，方便展示 Secure SDLC。</p>
+  <a class="shot" href="shots/03-cases.png" target="_blank"><img src="shots/03-cases.png" alt="案例說明：五階段結構" loading="lazy"></a>
+  <div class="cols"><div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>案例說明總標題</li><li><span class="num">2</span>SQLI：Vulnerable→SCAN→Analysis→Remediation→Test</li><li><span class="num">3</span>XSS 五階段（往下還有八案）</li></ol></div>
+  <div><h4>操作步驟</h4><ol><li>開啟案例說明</li><li>從 SQLI 讀到 SDE</li><li>對照 Swagger 路徑</li></ol><h4>預期結果</h4><p>至少看到 SQLI／XSS 兩塊五階段表。</p>
+  <h4>API／案例</h4><p><code>GET /docs/案例說明.html</code></p><p><span class="case">SQLI-001</span> <span class="case">XSS-001</span></p></div></div></article></section>
+<section class="chapter" id="ch-lab"><h2>3. SQL Injection 動手對照</h2><article class="step" id="step-cards">
+  <h3><span class="no">3.1</span>首頁案例卡：十議題一覽</h3>
+  <p class="purpose">一頁對照十個攻擊面與說明連結。</p>
+  <a class="shot" href="shots/04-cards.png" target="_blank"><img src="shots/04-cards.png" alt="首頁案例卡：十議題一覽" loading="lazy"></a>
+  <div class="cols"><div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>SQL Injection 卡（含 Case ID）</li><li><span class="num">2</span>IDOR／BOLA 卡</li><li><span class="num">3</span>SSRF 卡</li></ol></div>
+  <div><h4>操作步驟</h4><ol><li>捲到案例網格</li><li>點任一「說明」進五階段</li></ol><h4>預期結果</h4><p>case-grid 可見多張卡片。</p>
+  <h4>API／案例</h4><p><code>GET /</code></p><p><span class="case">DASH-DOC</span></p></div></div></article>
+<article class="step" id="step-sqli-try">
+  <h3><span class="no">3.2</span>動手：Vulnerable 注入 vs Secure 參數化</h3>
+  <p class="purpose">同一 payload，拼接可改語意、參數化不可。</p>
+  <a class="shot" href="shots/05-sqli-try.png" target="_blank"><img src="shots/05-sqli-try.png" alt="動手：Vulnerable 注入 vs Secure 參數化" loading="lazy"></a>
+  <div class="cols"><div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>注入字串預填</li><li><span class="num">2</span>Vulnerable：應回 3 筆</li><li><span class="num">3</span>再按 Secure：應回 []</li><li><span class="num">4</span>回應區：對照筆數差異</li></ol></div>
+  <div><h4>操作步驟</h4><ol><li>確認輸入為注入字串</li><li>按 Vulnerable</li><li>再按 Secure 對照</li></ol><h4>預期結果</h4><p>out 區顯示 JSON；Vulnerable 含多筆 username。</p>
+  <h4>API／案例</h4><p><code>GET /api/vulnerable/users · GET /api/secure/users</code></p><p><span class="case">SQLI-002</span> <span class="case">SQLI-003</span></p></div></div></article></section>
+<footer><p>重產：服務 UP 後執行 <code>.\docs\run-manual.ps1</code>。劇本 <code>docs/manual/flows.mjs</code>。</p></footer>
+</div></body></html>
