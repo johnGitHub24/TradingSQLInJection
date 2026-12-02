@@ -15,6 +15,7 @@
 - optional-frontend: **yes**（同埠極簡 static）
 - 驗證入口：`.\scripts\check.ps1`
 - 本機 Demo：`bootRun` → http://localhost:8100/
+- **機密＝`.env`：** `env.example`＋`scripts/init-env.ps1`；`bootRun` 自動 `initEnv`；靶場固定值為 C 級 `LAB-FIXTURE`（EOS `security.md` §機密與 `.env` SOP）
 - Vulnerable 套件刻意 SQL 拼接；Secure 必須參數化
 - **hover tip（必做 · C5）：** `code-trace.json`＋每鈕 `data-trace`；`presentation=off` 不免除
 

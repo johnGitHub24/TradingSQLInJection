@@ -2,13 +2,17 @@ server:
   port: 8100
 
 spring:
+  # 機密＝.env（EOS security.md §機密與 .env SOP）：optional＝無檔不報錯；OS 環境變數優先於 .env
+  config:
+    import: optional:file:./.env[.properties]
   application:
     name: trading-sql-injection
   datasource:
-    url: jdbc:h2:mem:sqli;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
+    # H2 記憶體庫：預設 sa／空密碼（非機密，H2 Console 教學用）；要換庫或加密碼由 .env／環境變數覆寫
+    url: ${DB_URL:jdbc:h2:mem:sqli;DB_CLOSE_DELAY=-1;MODE=PostgreSQL}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
   sql:
     init:
       mode: always

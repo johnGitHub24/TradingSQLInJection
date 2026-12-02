@@ -18,6 +18,7 @@ import java.util.Map;
 @RequestMapping("/api")
 public class AccessControlController {
 
+    /** LAB-FIXTURE（C 級）：刻意可被越權讀取的虛構祕密，非真實機密。 */
     private static final Map<String, Object> SECRETS = Map.of(
             "vault", "demo-only-secret",
             "note", "fictional");

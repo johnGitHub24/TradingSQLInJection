@@ -1,4 +1,6 @@
 -- 虛構種子資料（禁止部署公開網路）
+-- LAB-FIXTURE（EOS security.md §機密與 .env SOP · C 級）：下列帳密為刻意弱點的教學靶場固定值，
+-- 供 Vulnerable／Secure 對照（password_plain 外洩情境）；非真實機密，不得沿用到任何真實系統。
 DELETE FROM scoped_account_roles;
 DELETE FROM scoped_accounts;
 DELETE FROM demo_roles;

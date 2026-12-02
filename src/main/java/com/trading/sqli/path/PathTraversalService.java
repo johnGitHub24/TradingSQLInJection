@@ -23,7 +23,7 @@ public class PathTraversalService {
         this.root = Files.createTempDirectory("sqli-demo-files-");
         copy("public.txt", "hello-public");
         copy("notes/ok.txt", "nested-ok");
-        // secret sits next to root parent to demonstrate traversal target
+        // LAB-FIXTURE（C 級）：secret sits next to root parent to demonstrate traversal target（虛構內容，非真實機密）
         Files.writeString(root.getParent().resolve("secret-outside.txt"),
                 "TOP-SECRET-DEMO", StandardCharsets.UTF_8);
     }

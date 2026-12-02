@@ -21,6 +21,7 @@
 - **教學（必做）：** 名詞小辭典／使用介紹／案例說明（五階段）／截圖操作手冊 `.\docs\run-manual.ps1` → `/manual/`
 - **hover 呼叫鏈（必做 · EOS C5／機制 4，不可選）：** 每張議題卡 Vulnerable／Secure 鈕 `data-trace`＋`static/code-trace.json`＋`sqli-trace.js`；tip＝HTTP 入口→Controller→Service 中文；金樣對照 `TradingProtection`
 - Docs standard：`knowledge/documentation.md`
+- **機密＝`.env`：** `env.example`（進 git）＋`scripts/init-env.ps1`；`bootRun` 依賴 `initEnv`；本倉**無 A 級機密**（H2 sa／空密碼可由 `DB_*` 覆寫）；靶場 `password_plain`／`TOP-SECRET-DEMO` 為 **C 級 `LAB-FIXTURE`**（刻意弱點、虛構值，不走 `.env`，禁止公開部署）（EOS `security.md` §機密與 `.env` SOP）
 
 - 無 Spring Security 模組 → Demo 標頭模擬身分／角色／CSRF
 - **刻意例外：** `vulnerable` 教學弱點；`secure` 必須修補
