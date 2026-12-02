@@ -15,18 +15,21 @@
 - DB: H2 in-memory（users／orders／balances）
 - optional-frontend: **yes**（同埠極簡 static；presentation=off）
 - 驗證入口：`.\scripts\check.ps1`
-- 本機 Demo：Gradle `bootRun`（**勿**綠箭頭）→ http://localhost:8100/
+- 本機 Demo：IntelliJ／Gradle `bootRun`（**勿**對 `*Application` 綠箭頭）→ http://localhost:8100/
+- IntelliJ：`.\scripts\fix-intellij-run.ps1` → Run 選 **TradingSqlInjectionApplication**／**bootRun (Gradle)**；見 [`docs/IntelliJ-IDE-啟動設定.md`](docs/IntelliJ-IDE-啟動設定.md)
 - **Runtime Smoke：** `.\docs\run-release-gate.ps1`；SCAN：`.\docs\scan\run-scan-hints.ps1`（不進 check）
 - **教學（必做）：** 名詞小辭典／使用介紹／案例說明（五階段）／截圖操作手冊 `.\docs\run-manual.ps1` → `/manual/`
+- **hover 呼叫鏈（必做 · EOS C5／機制 4，不可選）：** 每張議題卡 Vulnerable／Secure 鈕 `data-trace`＋`static/code-trace.json`＋`sqli-trace.js`；tip＝HTTP 入口→Controller→Service 中文；金樣對照 `TradingProtection`
 - Docs standard：`knowledge/documentation.md`
 
 - 無 Spring Security 模組 → Demo 標頭模擬身分／角色／CSRF
 - **刻意例外：** `vulnerable` 教學弱點；`secure` 必須修補
+- `presentationLayer: off` **不免除** hover tip（畫面已有多入口 API 鈕）
 
 ## 本專案專屬
 
 - Domain: OWASP（Open Worldwide Application Security Project／開放全球應用程式安全專案）Security Demo Lab（SQLI／XSS／CSRF／IDOR／Auth／BAC／SSRF／Path／Cmd／SDE）
-- Case：見 `docs/testing.md`
+- Case：見 `docs/testing.md`（含 TRACE-001）
 - 架構：`docs/architecture.md`；DB：`docs/資料庫設計.md`；測試：`docs/testing.md`
 - API：[API規格書.md](API規格書.md)
 - **禁止**公開部署 Vulnerable API

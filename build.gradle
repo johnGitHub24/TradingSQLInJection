@@ -51,9 +51,10 @@ tasks.named('check') {
 
 tasks.named('processResources') {
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
-    // 教學 HTML（名詞／使用／案例）→ 同埠 /docs/
+    // 教學 HTML（名詞／使用／案例／測試）→ 同埠 /docs/
     from('docs') {
-        include 'glossary.html', '使用介紹.html', '案例說明.html', '名詞小辭典.md', '使用介紹.md', '案例說明.md'
+        include 'glossary.html', '使用介紹.html', '案例說明.html', 'testing.html',
+                '名詞小辭典.md', '使用介紹.md', '案例說明.md', 'testing.md'
         into 'static/docs'
     }
     // 操作手冊截圖產物 → 同埠 /manual/

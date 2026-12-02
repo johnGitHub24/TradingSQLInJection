@@ -8,13 +8,13 @@
     :root { --bg:#0f1419; --card:#1a2332; --line:#2d3a4f; --text:#e6edf3; --muted:#8b9cb3; --accent:#3d9cf0; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:"Segoe UI","Noto Sans TC",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
-    .wrap { max-width:960px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
+    .wrap { max-width:1080px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
     h1 { margin:0 0 .35rem; font-size:1.45rem; }
     .sub { color:var(--muted); margin:0 0 1rem; }
     .links a { color:#58a6ff; margin-right:1rem; }
-    table { width:100%; border-collapse:collapse; font-size:.92rem; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
     th, td { border:1px solid var(--line); padding:.55rem .65rem; vertical-align:top; }
-    th { width:22%; background:#122033; color:var(--accent); text-align:left; }
+    th { width:32%; background:#122033; color:var(--accent); text-align:left; font-weight:600; }
     td { background:var(--card); }
     code { background:#0b121c; border:1px solid var(--line); border-radius:.25rem; padding:0 .35rem; word-break:break-all; }
   </style>
@@ -22,7 +22,7 @@
 <body>
 <div class="wrap">
   <h1>TradingSQLInJection — 名詞小辭典</h1>
-  <p class="sub">本倉資安／Demo 白話表。權威：<code>docs/名詞小辭典.md</code>。</p>
+  <p class="sub">左欄縮寫＝全名。權威：<code>docs/名詞小辭典.md</code>。</p>
   <p class="links">
     <a href="/">← 回首頁</a>
     <a href="/docs/使用介紹.html">使用介紹</a>
@@ -30,28 +30,28 @@
     <a href="/manual/操作手冊.html">操作手冊</a>
   </p>
   <table>
-    <thead><tr><th>名詞</th><th>全名／白話</th><th>使用範本</th></tr></thead>
+    <thead><tr><th>名詞（縮寫＝全名）</th><th>白話</th><th>使用範本</th></tr></thead>
     <tbody>
-      <tr><th>OWASP</th><td><strong>Open Worldwide Application Security Project</strong>（開放全球應用程式安全專案；舊稱 Open Web Application Security Project／開放網頁應用程式安全專案）。非營利社群，彙編應用資安風險清單（如 Top 10）、測試指南與練習素材。</td><td>本倉十議題對照練習</td></tr>
-      <tr><th>CWE</th><td>弱點類型編號（如 CWE-89＝SQL Injection）。</td><td>案例說明標 CWE</td></tr>
-      <tr><th>SQL Injection</th><td>輸入拼進 SQL，改寫查詢語意。</td><td><code>/api/vulnerable/users?username=admin' OR '1'='1</code></td></tr>
-      <tr><th>PreparedStatement</th><td>參數化：SQL 與資料分離。</td><td><code>/api/secure/users</code></td></tr>
-      <tr><th>XSS</th><td>未編碼腳本在瀏覽器執行。</td><td><code>/api/vulnerable/xss?q=&lt;script&gt;</code></td></tr>
-      <tr><th>輸出編碼</th><td>把特殊字元轉成 HTML 實體。</td><td><code>HtmlUtils.htmlEscape</code></td></tr>
-      <tr><th>CSRF</th><td>誘使瀏覽器代發狀態變更請求。</td><td><code>POST /api/vulnerable/transfer</code></td></tr>
-      <tr><th>CSRF Token</th><td>狀態變更必須帶回的不可預測值。</td><td><code>X-CSRF-TOKEN</code></td></tr>
-      <tr><th>IDOR／BOLA</th><td>改 ID 存取他人資源／物件層授權失敗。</td><td><code>/api/vulnerable/orders/102</code></td></tr>
-      <tr><th>物件層授權</th><td>驗「這筆是不是你的」。</td><td><code>X-Demo-User</code> + Secure orders</td></tr>
-      <tr><th>Broken Authentication</th><td>弱密碼、可預測 Token。</td><td><code>POST /api/vulnerable/login</code></td></tr>
-      <tr><th>Broken Access Control</th><td>功能／角色權限沒守住。</td><td><code>/api/vulnerable/admin/secrets</code></td></tr>
-      <tr><th>SSRF</th><td>伺服器代打任意 URL（可打內網）。</td><td><code>/api/vulnerable/fetch?url=</code></td></tr>
-      <tr><th>Path Traversal</th><td><code>../</code> 走出允許目錄。</td><td><code>?name=../secret-outside.txt</code></td></tr>
-      <tr><th>Command Injection</th><td>輸入進入 shell 可串接指令。</td><td><code>?text=hi &amp; echo PWNED</code></td></tr>
-      <tr><th>Sensitive Data Exposure</th><td>API／Log 洩漏敏感欄位。</td><td><code>/api/vulnerable/profile</code></td></tr>
-      <tr><th>Vulnerable／Secure</th><td>刻意弱點路徑 vs 修補路徑。</td><td><code>/api/vulnerable/*</code> · <code>/api/secure/*</code></td></tr>
-      <tr><th>五階段</th><td>Vulnerable→SCAN→Analysis→Remediation→Security Test</td><td><code>docs/案例說明.md</code></td></tr>
-      <tr><th>DAST／SAST／SCA</th><td>動態／靜態／依賴掃描。</td><td><code>docs/scan/</code>（不進 check）</td></tr>
-      <tr><th>Runtime Smoke</th><td>真開埠劇本驗證 ≠ check</td><td><code>run-release-gate.ps1</code></td></tr>
+      <tr><th>OWASP（Open Worldwide Application Security Project）</th><td>開放全球應用程式安全專案（舊稱 Open Web Application Security Project／開放網頁應用程式安全專案）。非營利社群，彙編應用資安風險清單（如 Top 10）、測試指南與練習素材。</td><td>本倉十議題對照練習</td></tr>
+      <tr><th>CWE（Common Weakness Enumeration）</th><td>弱點類型編號（如 CWE-89＝SQL Injection）。</td><td>案例說明標 CWE</td></tr>
+      <tr><th>SQL Injection（Structured Query Language Injection）</th><td>輸入拼進 SQL，改寫查詢語意。</td><td><code>/api/vulnerable/users?username=admin' OR '1'='1</code></td></tr>
+      <tr><th>PreparedStatement（Prepared Statement／參數化陳述式）</th><td>參數化：SQL 與資料分離。</td><td><code>/api/secure/users</code></td></tr>
+      <tr><th>XSS（Cross-Site Scripting）</th><td>未編碼腳本在瀏覽器執行。URL 的 <code>%3C</code>＝查詢編碼；原文是 <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>。</td><td><code>/api/vulnerable/xss?q=&lt;script&gt;…</code></td></tr>
+      <tr><th>輸出編碼（Output Encoding）</th><td>把特殊字元轉成 HTML 實體。</td><td><code>HtmlUtils.htmlEscape</code></td></tr>
+      <tr><th>CSRF（Cross-Site Request Forgery）</th><td>誘使瀏覽器代發狀態變更請求。</td><td><code>POST /api/vulnerable/transfer</code></td></tr>
+      <tr><th>CSRF Token（Cross-Site Request Forgery Token）</th><td>狀態變更必須帶回的不可預測值。</td><td><code>X-CSRF-TOKEN</code></td></tr>
+      <tr><th>IDOR／BOLA（Insecure Direct Object Reference／Broken Object Level Authorization）</th><td>改 ID 存取他人資源／物件層授權失敗。</td><td><code>/api/vulnerable/orders/102</code></td></tr>
+      <tr><th>物件層授權（Object-Level Authorization）</th><td>驗「這筆是不是你的」。</td><td><code>X-Demo-User</code> + Secure orders</td></tr>
+      <tr><th>Broken Authentication（損壞的身分驗證）</th><td>弱密碼、可預測 Token。</td><td><code>POST /api/vulnerable/login</code></td></tr>
+      <tr><th>Broken Access Control（損壞的存取控制）</th><td>功能／角色權限沒守住。</td><td><code>/api/vulnerable/admin/secrets</code></td></tr>
+      <tr><th>SSRF（Server-Side Request Forgery）</th><td>伺服器代打任意 URL（可打內網）。</td><td><code>/api/vulnerable/fetch?url=</code></td></tr>
+      <tr><th>Path Traversal（Directory Traversal／路徑遍歷）</th><td><code>../</code> 走出允許目錄。</td><td><code>?name=../secret-outside.txt</code></td></tr>
+      <tr><th>Command Injection（作業系統指令注入）</th><td>輸入進入 shell 可串接指令。</td><td><code>?text=hi &amp; echo PWNED</code></td></tr>
+      <tr><th>Sensitive Data Exposure（敏感資料曝光）</th><td>API／Log 洩漏敏感欄位。</td><td><code>/api/vulnerable/profile</code></td></tr>
+      <tr><th>Vulnerable／Secure（易受攻擊／安全）</th><td>刻意弱點路徑 vs 修補路徑。</td><td><code>/api/vulnerable/*</code> · <code>/api/secure/*</code></td></tr>
+      <tr><th>五階段（Five-Stage Lab Flow）</th><td>Vulnerable→SCAN→Analysis→Remediation→Security Test</td><td><code>docs/案例說明.md</code></td></tr>
+      <tr><th>DAST／SAST／SCA（Dynamic Application Security Testing／Static Application Security Testing／Software Composition Analysis）</th><td>動態／靜態／依賴掃描。</td><td><code>docs/scan/</code>（不進 check）</td></tr>
+      <tr><th>Runtime Smoke（執行期冒煙測試）</th><td>真開埠劇本驗證 ≠ check</td><td><code>run-release-gate.ps1</code></td></tr>
     </tbody>
   </table>
 </div>

@@ -95,6 +95,34 @@ try {
 }
 Pass 'IDOR-002' 'owner-check'
 
+# SCOPE（角色 × 跨組別範圍控制：Policy + Interceptor）
+$leadHeaders = @{ 'X-Requested-With' = 'XMLHttpRequest'; 'X-Demo-User' = 'north_lead'; 'X-Demo-Role' = 'ROLE_TEAM_LEAD'; 'X-Demo-Org' = 'NORTH' }
+$adminHeaders = @{ 'X-Requested-With' = 'XMLHttpRequest'; 'X-Demo-User' = 'sys_admin'; 'X-Demo-Role' = 'ROLE_ADMIN'; 'X-Demo-Org' = 'HQ' }
+$scopeList = Invoke-RestMethod -Uri "$BaseUrl/api/secure/scoped-accounts?role=ROLE_MEMBER" -Headers $leadHeaders
+if ($scopeList.count -ne 1) { throw "SCOPE list filter expected 1 got $($scopeList.count)" }
+$scopeOk = Invoke-RestMethod -Uri "$BaseUrl/api/secure/scoped-accounts/204" -Headers $leadHeaders
+if ($scopeOk.username -ne 'north_trader') { throw 'SCOPE control group 204 failed' }
+Pass 'SCOPE-003-OK' 'control-204+list-filter'
+foreach ($case in @(
+    @{ Id = 'SCOPE-003-CROSS'; Method = 'Get';  Uri = "$BaseUrl/api/secure/scoped-accounts/206"; Headers = $leadHeaders; Body = $null },
+    @{ Id = 'SCOPE-003-HIGH';  Method = 'Get';  Uri = "$BaseUrl/api/secure/scoped-accounts/207"; Headers = $leadHeaders; Body = $null },
+    @{ Id = 'SCOPE-004-ROLE';  Method = 'Post'; Uri = "$BaseUrl/api/secure/scoped-accounts/assign-role"; Headers = $leadHeaders; Body = 'accountId=999999999&role=ROLE_ADMIN' },
+    @{ Id = 'SCOPE-005-ORG';   Method = 'Post'; Uri = "$BaseUrl/api/secure/scoped-accounts/update"; Headers = $leadHeaders; Body = 'account.id=999999999&account.org.id=30' },
+    @{ Id = 'SCOPE-006-NEST';  Method = 'Post'; Uri = "$BaseUrl/api/secure/scoped-accounts/update"; Headers = $adminHeaders; Body = 'account.id=999999999&_account.org.isDel=true' },
+    @{ Id = 'SCOPE-007-MIS';   Method = 'Post'; Uri = "$BaseUrl/api/secure/scoped-accounts/assign-role"; Headers = $leadHeaders; Body = 'accountId=204&roleLinkId=306&role=ROLE_MEMBER' }
+)) {
+    try {
+        $p = @{ Method = $case.Method; Uri = $case.Uri; Headers = $case.Headers; UseBasicParsing = $true }
+        if ($case.Body) { $p['ContentType'] = 'application/x-www-form-urlencoded'; $p['Body'] = $case.Body }
+        Invoke-WebRequest @p | Out-Null
+        throw "$($case.Id) expected 403"
+    } catch {
+        if ($_.Exception.Message -eq "$($case.Id) expected 403") { throw }
+        if ([int]$_.Exception.Response.StatusCode -ne 403) { throw "$($case.Id) got $([int]$_.Exception.Response.StatusCode)" }
+    }
+    Pass $case.Id '403-denied'
+}
+
 # AUTH
 $loginV = Invoke-RestMethod -Method Post -Uri "$BaseUrl/api/vulnerable/login" -ContentType 'application/json' -Body '{"username":"alice","password":"password"}'
 if ($loginV.token -ne 'token-alice') { throw 'AUTH-001' }

@@ -1,0 +1,248 @@
+{
+  "_doc": "十議題 Vulnerable／Secure 鈕 hover 呼叫鏈：data-trace → traces[key]；entries／methods 必覆蓋、不可孤兒。結構對齊 TradingProtection。CodeTraceMapTest 反射防漂移。",
+  "entries": {
+    "HTTP GET /api/vulnerable/users": "SQLI 卡按 Vulnerable：username 直接拼進 SQL",
+    "HTTP GET /api/secure/users": "SQLI 卡按 Secure：PreparedStatement 參數化查詢",
+    "HTTP GET /api/vulnerable/xss": "XSS 卡按 Vulnerable：q 未 HTML 跳脫直接進回應",
+    "HTTP GET /api/secure/xss": "XSS 卡按 Secure：HtmlUtils.htmlEscape 後再輸出",
+    "HTTP POST /api/vulnerable/transfer": "CSRF 卡按 Vulnerable：無 CSRF Token 即可轉帳",
+    "HTTP POST /api/secure/transfer": "CSRF 卡按 Secure：需先取 Token 再帶 X-CSRF-TOKEN",
+    "HTTP GET /api/vulnerable/orders/{id}": "IDOR 卡按 Vulnerable：只憑 orderId、不驗證擁有者",
+    "HTTP GET /api/secure/orders/{id}": "IDOR 卡按 Secure：X-Demo-User 必須是訂單擁有者",
+    "HTTP GET /api/vulnerable/scoped-accounts/{id}": "跨組 IDOR 卡按 Vulnerable：不驗角色階層與組別，直接讀他組／高階帳號或寫入",
+    "HTTP GET /api/secure/scoped-accounts/{id}": "跨組 IDOR 卡按 Secure：攔截器委派八步 decide()，擋跨組／高階／巢狀／底線／MISMATCH",
+    "HTTP POST /api/vulnerable/login": "Auth 卡按 Vulnerable：接受弱密碼 password",
+    "HTTP POST /api/secure/login": "Auth 卡按 Secure：拒絕弱密碼並發安全 Token",
+    "HTTP GET /api/vulnerable/admin/secrets": "BAC 卡按 Vulnerable：無角色檢查即可讀 secrets",
+    "HTTP GET /api/secure/admin/secrets": "BAC 卡按 Secure：需 X-Demo-Role: ADMIN",
+    "HTTP GET /api/vulnerable/fetch": "SSRF 卡按 Vulnerable：伺服器代打任意 url",
+    "HTTP GET /api/secure/fetch": "SSRF 卡按 Secure：只允許白名單本機靶標",
+    "HTTP GET /api/vulnerable/files": "Path 卡按 Vulnerable：name 可 ../ 跳出目錄",
+    "HTTP GET /api/secure/files": "Path 卡按 Secure：jail 正規化後拒絕越界",
+    "HTTP GET /api/vulnerable/echo": "Cmd 卡按 Vulnerable：text 拼進 shell",
+    "HTTP GET /api/secure/echo": "Cmd 卡按 Secure：白名單字元，拒注入",
+    "HTTP GET /api/vulnerable/profile": "SDE 卡按 Vulnerable：回傳明文密碼等敏感欄",
+    "HTTP GET /api/secure/profile": "SDE 卡按 Secure：密碼遮罩、敏感欄脫敏"
+  },
+  "methods": {
+    "com.trading.sqli.vulnerable.VulnerableUserController#findByUsername": "HTTP 入口：把 username 交給 VulnerableUserService",
+    "com.trading.sqli.vulnerable.VulnerableUserService#findByUsername": "字串拼接 SQL（刻意弱點）",
+    "com.trading.sqli.secure.SecureUserController#findByUsername": "HTTP 入口：參數化查詢入口",
+    "com.trading.sqli.secure.SecureUserService#findByUsername": "PreparedStatement／綁定參數查 users",
+    "com.trading.sqli.xss.XssController#vulnerable": "回 HTML：q 原文嵌入（反射型 XSS）",
+    "com.trading.sqli.xss.XssController#secure": "回 HTML：先 htmlEscape 再嵌入",
+    "com.trading.sqli.csrf.CsrfController#vulnerableTransfer": "HTTP 轉帳入口：不驗 CSRF",
+    "com.trading.sqli.csrf.CsrfController#secureTransfer": "HTTP 轉帳入口：驗 X-CSRF-TOKEN",
+    "com.trading.sqli.csrf.CsrfTransferService#transfer": "扣款／入帳並回傳餘額快照",
+    "com.trading.sqli.csrf.CsrfTransferService#validateToken": "比對使用者持有的 CSRF Token",
+    "com.trading.sqli.idor.IdorController#vulnerable": "HTTP 查單：只看 path id",
+    "com.trading.sqli.idor.IdorController#secure": "HTTP 查單：帶入 X-Demo-User 做擁有者過濾",
+    "com.trading.sqli.idor.IdorOrderService#findById": "依 id 查訂單（無擁有者條件）",
+    "com.trading.sqli.idor.IdorOrderService#findByIdForOwner": "id＋username 雙條件；非擁有者當 404",
+    "com.trading.sqli.scope.ScopedAccountController#vulnerableDetail": "HTTP 入口（Vulnerable）：不驗角色與組別直接回傳目標帳號",
+    "com.trading.sqli.scope.ScopedAccountController#secureDetail": "HTTP 入口（Secure）：通過攔截器白名單守門後才進控制器",
+    "com.trading.sqli.scope.ScopeAccessInterceptor#preHandle": "白名單攔截器：命中 COVERED_CONTROLLERS 才委派 decide()，拒回 403",
+    "com.trading.sqli.scope.AccountAccessService#decide": "八步守門核心：巢狀／底線／多值／MISMATCH／NO_ROOT／範圍／角色／組織",
+    "com.trading.sqli.scope.ScopedAccountRepository#findById": "依帳號 id 查資料（無範圍限制）",
+    "com.trading.sqli.scope.ScopedAccountRepository#inListScope": "重用列表範圍 SQL＋notHigherSql 排除高階帳號",
+    "com.trading.sqli.auth.BrokenAuthController#vulnerable": "HTTP 登入入口（弱密碼可過）",
+    "com.trading.sqli.auth.BrokenAuthController#secure": "HTTP 登入入口（拒弱密碼）",
+    "com.trading.sqli.auth.BrokenAuthService#loginVulnerable": "接受 password 等弱密碼並發可預測 Token",
+    "com.trading.sqli.auth.BrokenAuthService#loginSecure": "強度檢查＋安全 Token",
+    "com.trading.sqli.access.AccessControlController#vulnerable": "回 secrets；無角色檢查",
+    "com.trading.sqli.access.AccessControlController#secure": "僅 ADMIN 可讀 secrets，否則 403",
+    "com.trading.sqli.ssrf.SsrfController#vulnerable": "HTTP 入口：任意 url 代抓",
+    "com.trading.sqli.ssrf.SsrfController#secure": "HTTP 入口：白名單代抓",
+    "com.trading.sqli.ssrf.SsrfFetchService#fetchVulnerable": "HttpClient 不限制目標（刻意 SSRF）",
+    "com.trading.sqli.ssrf.SsrfFetchService#fetchSecure": "只允許本機 demo 靶標 URL",
+    "com.trading.sqli.path.PathTraversalController#vulnerable": "HTTP 讀檔入口（可遍歷）",
+    "com.trading.sqli.path.PathTraversalController#secure": "HTTP 讀檔入口（jail）",
+    "com.trading.sqli.path.PathTraversalService#readVulnerable": "Paths.get 直接拼 name（可 ../）",
+    "com.trading.sqli.path.PathTraversalService#readSecure": "normalize＋startsWith jail 根目錄",
+    "com.trading.sqli.command.CommandInjectionController#vulnerable": "HTTP echo 入口（可注入）",
+    "com.trading.sqli.command.CommandInjectionController#secure": "HTTP echo 入口（白名單）",
+    "com.trading.sqli.command.CommandInjectionService#echoVulnerable": "Runtime.exec 拼字串（刻意 CmdI）",
+    "com.trading.sqli.command.CommandInjectionService#echoSecure": "僅允許安全字元子集",
+    "com.trading.sqli.exposure.SensitiveDataController#vulnerable": "HTTP profile 入口（明文敏感）",
+    "com.trading.sqli.exposure.SensitiveDataController#secure": "HTTP profile 入口（遮罩）",
+    "com.trading.sqli.exposure.SensitiveDataService#profileVulnerable": "查庫後原樣回傳 password 等欄",
+    "com.trading.sqli.exposure.SensitiveDataService#profileSecure": "密碼 ***、Email 遮罩後回傳"
+  },
+  "traces": {
+    "action:sqli-vuln": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/vulnerable/users" },
+      "zh": "SQL Injection Vulnerable：字串拼接可被 OR 1=1 取多筆",
+      "chain": [
+        "com.trading.sqli.vulnerable.VulnerableUserController#findByUsername",
+        "com.trading.sqli.vulnerable.VulnerableUserService#findByUsername"
+      ]
+    },
+    "action:sqli-secure": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/secure/users" },
+      "zh": "SQL Injection Secure：參數化後注入字串只當資料",
+      "chain": [
+        "com.trading.sqli.secure.SecureUserController#findByUsername",
+        "com.trading.sqli.secure.SecureUserService#findByUsername"
+      ]
+    },
+    "action:xss-vuln": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/vulnerable/xss" },
+      "zh": "XSS Vulnerable：腳本標籤原樣進 HTML",
+      "chain": [
+        "com.trading.sqli.xss.XssController#vulnerable"
+      ]
+    },
+    "action:xss-secure": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/secure/xss" },
+      "zh": "XSS Secure：輸出編碼成 &lt;script&gt; 文字",
+      "chain": [
+        "com.trading.sqli.xss.XssController#secure"
+      ]
+    },
+    "action:csrf-vuln": {
+      "entry": { "kind": "HTTP", "method": "POST", "path": "/api/vulnerable/transfer" },
+      "zh": "CSRF Vulnerable：跨站亦可代發轉帳",
+      "chain": [
+        "com.trading.sqli.csrf.CsrfController#vulnerableTransfer",
+        "com.trading.sqli.csrf.CsrfTransferService#transfer"
+      ]
+    },
+    "action:csrf-secure": {
+      "entry": { "kind": "HTTP", "method": "POST", "path": "/api/secure/transfer" },
+      "zh": "CSRF Secure：無／錯 Token → 403",
+      "chain": [
+        "com.trading.sqli.csrf.CsrfController#secureTransfer",
+        "com.trading.sqli.csrf.CsrfTransferService#validateToken",
+        "com.trading.sqli.csrf.CsrfTransferService#transfer"
+      ]
+    },
+    "action:idor-vuln": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/vulnerable/orders/{id}" },
+      "zh": "IDOR Vulnerable：改 id 可讀他人訂單",
+      "chain": [
+        "com.trading.sqli.idor.IdorController#vulnerable",
+        "com.trading.sqli.idor.IdorOrderService#findById"
+      ]
+    },
+    "action:idor-secure": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/secure/orders/{id}" },
+      "zh": "IDOR／BOLA Secure：非擁有者視為不存在",
+      "chain": [
+        "com.trading.sqli.idor.IdorController#secure",
+        "com.trading.sqli.idor.IdorOrderService#findByIdForOwner"
+      ]
+    },
+    "action:scope-vuln": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/vulnerable/scoped-accounts/{id}" },
+      "zh": "跨組 IDOR Vulnerable：北區組長可直接讀南區／高階帳號、指派 ADMIN 或送巢狀參數",
+      "chain": [
+        "com.trading.sqli.scope.ScopedAccountController#vulnerableDetail",
+        "com.trading.sqli.scope.ScopedAccountRepository#findById"
+      ]
+    },
+    "action:scope-secure": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/secure/scoped-accounts/{id}" },
+      "zh": "跨組 IDOR Secure：Policy＋Interceptor 八步守門，拒絕統一回 403「無權限存取此資料」",
+      "chain": [
+        "com.trading.sqli.scope.ScopedAccountController#secureDetail",
+        "com.trading.sqli.scope.ScopeAccessInterceptor#preHandle",
+        "com.trading.sqli.scope.AccountAccessService#decide",
+        "com.trading.sqli.scope.ScopedAccountRepository#inListScope"
+      ]
+    },
+    "action:auth-vuln": {
+      "entry": { "kind": "HTTP", "method": "POST", "path": "/api/vulnerable/login" },
+      "zh": "Broken Auth Vulnerable：弱密碼可登入",
+      "chain": [
+        "com.trading.sqli.auth.BrokenAuthController#vulnerable",
+        "com.trading.sqli.auth.BrokenAuthService#loginVulnerable"
+      ]
+    },
+    "action:auth-secure": {
+      "entry": { "kind": "HTTP", "method": "POST", "path": "/api/secure/login" },
+      "zh": "Broken Auth Secure：拒 password 等弱密碼",
+      "chain": [
+        "com.trading.sqli.auth.BrokenAuthController#secure",
+        "com.trading.sqli.auth.BrokenAuthService#loginSecure"
+      ]
+    },
+    "action:bac-vuln": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/vulnerable/admin/secrets" },
+      "zh": "BAC Vulnerable：任何人可讀管理 secrets",
+      "chain": [
+        "com.trading.sqli.access.AccessControlController#vulnerable"
+      ]
+    },
+    "action:bac-secure": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/secure/admin/secrets" },
+      "zh": "BAC Secure：非 ADMIN → 403",
+      "chain": [
+        "com.trading.sqli.access.AccessControlController#secure"
+      ]
+    },
+    "action:ssrf-vuln": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/vulnerable/fetch" },
+      "zh": "SSRF Vulnerable：可打內網／任意 URL",
+      "chain": [
+        "com.trading.sqli.ssrf.SsrfController#vulnerable",
+        "com.trading.sqli.ssrf.SsrfFetchService#fetchVulnerable"
+      ]
+    },
+    "action:ssrf-secure": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/secure/fetch" },
+      "zh": "SSRF Secure：非白名單目標拒絕",
+      "chain": [
+        "com.trading.sqli.ssrf.SsrfController#secure",
+        "com.trading.sqli.ssrf.SsrfFetchService#fetchSecure"
+      ]
+    },
+    "action:path-vuln": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/vulnerable/files" },
+      "zh": "Path Traversal Vulnerable：../ 讀到 jail 外",
+      "chain": [
+        "com.trading.sqli.path.PathTraversalController#vulnerable",
+        "com.trading.sqli.path.PathTraversalService#readVulnerable"
+      ]
+    },
+    "action:path-secure": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/secure/files" },
+      "zh": "Path Traversal Secure：越界路徑拒絕",
+      "chain": [
+        "com.trading.sqli.path.PathTraversalController#secure",
+        "com.trading.sqli.path.PathTraversalService#readSecure"
+      ]
+    },
+    "action:cmd-vuln": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/vulnerable/echo" },
+      "zh": "Command Injection Vulnerable：&／; 可串指令",
+      "chain": [
+        "com.trading.sqli.command.CommandInjectionController#vulnerable",
+        "com.trading.sqli.command.CommandInjectionService#echoVulnerable"
+      ]
+    },
+    "action:cmd-secure": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/secure/echo" },
+      "zh": "Command Injection Secure：非法字元直接拒",
+      "chain": [
+        "com.trading.sqli.command.CommandInjectionController#secure",
+        "com.trading.sqli.command.CommandInjectionService#echoSecure"
+      ]
+    },
+    "action:sde-vuln": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/vulnerable/profile" },
+      "zh": "Sensitive Data Exposure Vulnerable：API 洩漏明文密碼",
+      "chain": [
+        "com.trading.sqli.exposure.SensitiveDataController#vulnerable",
+        "com.trading.sqli.exposure.SensitiveDataService#profileVulnerable"
+      ]
+    },
+    "action:sde-secure": {
+      "entry": { "kind": "HTTP", "method": "GET", "path": "/api/secure/profile" },
+      "zh": "Sensitive Data Exposure Secure：敏感欄遮罩",
+      "chain": [
+        "com.trading.sqli.exposure.SensitiveDataController#secure",
+        "com.trading.sqli.exposure.SensitiveDataService#profileSecure"
+      ]
+    }
+  }
+}

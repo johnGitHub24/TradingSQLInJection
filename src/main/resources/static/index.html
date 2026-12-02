@@ -25,7 +25,7 @@
       color:var(--accent); text-decoration:none; font-size:.92rem; margin-right:.85rem;
     }
     nav a:hover { text-decoration:underline; }
-    main { max-width:980px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    main { max-width:920px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
     h1 { font-size:1.7rem; margin:0 0 .35rem; }
     .sub { color:var(--muted); margin-bottom:1rem; line-height:1.5; }
     .warn {
@@ -41,32 +41,81 @@
       padding:.35rem .7rem; text-decoration:none; font-size:.88rem;
     }
     .demo-entry a.primary { background:#1f6feb; border-color:#1f6feb; }
-    .grid { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+    .grid { display:grid; gap:1rem; grid-template-columns:1fr; }
     .panel {
       background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1rem;
     }
-    .panel h2 { margin:0 0 .4rem; font-size:1rem; }
-    .panel p { margin:.25rem 0; color:var(--muted); font-size:.88rem; line-height:1.45; }
+    .panel h2 { margin:0 0 .4rem; font-size:1.05rem; }
+    .panel > p { margin:.25rem 0; color:var(--muted); font-size:.88rem; line-height:1.45; }
     .panel a { color:var(--accent); }
     .tags span {
       display:inline-block; font-size:.72rem; border-radius:4px; padding:.1rem .35rem;
       margin-right:.25rem; background:#0d1218; border:1px solid var(--line); color:#c9d4e3;
     }
-    .try { margin-top:1.25rem; }
-    label { display:block; font-size:.85rem; color:var(--muted); margin-bottom:.3rem; }
-    input[type=text] {
-      width:100%; padding:.55rem .7rem; border-radius:6px; border:1px solid var(--line);
-      background:#0d1218; color:var(--text);
-    }
-    .actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
+    label { display:block; font-size:.82rem; color:var(--muted); margin-bottom:.25rem; }
     button {
-      border:0; border-radius:6px; padding:.5rem .9rem; font-weight:600; cursor:pointer; color:#fff;
+      border:0; border-radius:6px; padding:.45rem .85rem; font-weight:600; cursor:pointer; color:#fff;
     }
     .btn-vuln { background:var(--vuln); }
     .btn-secure { background:var(--secure); }
-    pre {
-      margin:.75rem 0 0; padding:.85rem; background:#0d1218; border-radius:6px;
-      overflow:auto; font-size:.82rem; min-height:4rem; white-space:pre-wrap; word-break:break-word;
+    .card-lab {
+      margin-top:.75rem; padding-top:.75rem; border-top:1px dashed var(--line);
+      display:grid; gap:.4rem;
+    }
+    .card-lab .lab-fields { display:grid; gap:.35rem; }
+    .card-lab input[type=text], .card-lab select {
+      width:100%; padding:.4rem .55rem; border-radius:6px; border:1px solid var(--line);
+      background:#0d1218; color:var(--text); font-size:.88rem;
+    }
+    .lab-enc {
+      font-size:.76rem; color:var(--muted); word-break:break-all;
+      font-family:ui-monospace,Consolas,monospace;
+    }
+    .card-lab .actions { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.15rem; }
+    .card-lab pre {
+      margin:0; padding:.65rem .75rem; background:#0d1218; border-radius:6px;
+      overflow:auto; font-size:.78rem; min-height:3.2rem; max-height:14rem;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    /* hover 呼叫鏈教學（對齊 TradingProtection／EOS 機制 4） */
+    [data-trace] { cursor: help; }
+    [data-trace].trace-box:hover, [data-trace].trace-box.is-hot {
+      box-shadow: 0 0 0 1px rgba(126,182,255,.45);
+      filter: brightness(1.08);
+    }
+    .trace-tip {
+      position: fixed; z-index: 3000; width: min(440px, calc(100vw - 16px));
+      background: #0b1220; color: #e2e8f0; border: 1px solid #3d9a8b; border-radius: .5rem;
+      padding: .6rem .75rem; font-size: .8rem; box-shadow: 0 8px 28px rgba(0,0,0,.55);
+      overflow-y: auto; overscroll-behavior: contain; max-height: min(70vh, 420px);
+    }
+    .trace-tip.above { transform: translateY(-100%); }
+    .trace-head { display: flex; align-items: center; gap: .45rem; margin-bottom: .4rem; flex-wrap: wrap; }
+    .trace-head code { color: #fde68a; }
+    .trace-kind { font-size: .7rem; font-weight: 700; padding: .05rem .45rem; border-radius: .3rem; }
+    .kind-HTTP { background: #2563eb; color: #fff; }
+    .trace-entry-zh { color: #cbd5e1; font-size: .75rem; margin: -.15rem 0 .4rem; line-height: 1.4; }
+    .trace-chain { list-style: none; padding: 0; margin: 0 0 .45rem; }
+    .trace-chain li { display: flex; align-items: flex-start; gap: .4rem; padding: .2rem 0; }
+    .trace-chain li + li::before { content: '↳'; color: #64748b; margin-left: .15rem; }
+    .trace-step { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+    .trace-step code { color: #e2e8f0; background: #1e293b; padding: 0 .3rem; border-radius: .2rem; font-size: .78rem; }
+    .trace-step-zh { color: #94a3b8; font-size: .72rem; line-height: 1.35; }
+    .trace-layer {
+      font-size: .65rem; min-width: 4.6rem; text-align: center; padding: .02rem .3rem;
+      border-radius: .25rem; color: #0b1220; flex-shrink: 0;
+    }
+    .layer-Controller { background: #93c5fd; }
+    .layer-Interceptor { background: #6ee7b7; }
+    .layer-Service { background: #fcd34d; }
+    .layer-Repository { background: #c4b5fd; }
+    .layer-Domain { background: #f9a8d4; }
+    .trace-zh { color: #94a3b8; line-height: 1.45; margin-top: .25rem; }
+    .trace-tip-title { font-size: .72rem; color: #7dcea0; margin-bottom: .35rem; }
+    .trace-tip-title code { color: #9dffc0; }
+    .trace-hint {
+      margin: 0 0 1rem; padding: .55rem .7rem; border: 1px dashed var(--line); border-radius: .35rem;
+      color: var(--muted); font-size: .82rem; background: rgba(26,35,50,.6);
     }
   </style>
 </head>
@@ -96,96 +145,593 @@
     <a href="/actuator/health">health</a>
   </div>
 
+  <p class="sub">每張卡片底下可改參數、看 URL 編碼，並立刻按 Vulnerable／Secure（不必捲到頁尾）。</p>
+  <div class="trace-hint" data-testid="trace-hint">把滑鼠移到各卡的 <strong>Vulnerable／Secure</strong>：會浮出「HTTP 入口 → Controller → Service」呼叫鏈與中文說明（對照表 <code>/code-trace.json</code>）。</div>
+
   <div class="grid" data-testid="case-grid">
     <article class="panel" data-testid="card-sqli" id="card-sqli">
       <h2>SQL Injection</h2>
       <div class="tags"><span>CWE-89</span><span>SQLI-001～003</span></div>
-      <p>字串拼接 vs PreparedStatement。注入：<code>admin' OR '1'='1</code></p>
-      <p><a href="/api/vulnerable/users?username=admin">vulnerable</a> · <a href="/api/secure/users?username=admin">secure</a> · <a href="/docs/案例說明.html#sqli">說明</a></p>
+      <p>字串拼接 vs PreparedStatement。</p>
+      <p><a href="/docs/案例說明.html#sqli">說明</a></p>
+      <div class="card-lab" data-lab="sqli" data-testid="sqli-try"></div>
     </article>
     <article class="panel" data-testid="card-xss" id="card-xss">
       <h2>XSS</h2>
       <div class="tags"><span>CWE-79</span><span>XSS-001／002</span></div>
       <p>反射未編碼 HTML vs htmlEscape。</p>
-      <p><a href="/api/vulnerable/xss?q=%3Cscript%3E">vulnerable</a> · <a href="/api/secure/xss?q=%3Cscript%3E">secure</a> · <a href="/docs/案例說明.html#xss">說明</a></p>
+      <p><a href="/docs/案例說明.html#xss">說明</a></p>
+      <div class="card-lab" data-lab="xss"></div>
     </article>
     <article class="panel" data-testid="card-csrf" id="card-csrf">
       <h2>CSRF</h2>
       <div class="tags"><span>CWE-352</span><span>CSRF-001／002</span></div>
       <p>轉帳無 Token vs <code>X-CSRF-TOKEN</code>。</p>
-      <p>見案例說明 · Swagger POST transfer</p>
+      <p><a href="/docs/案例說明.html#csrf">說明</a></p>
+      <div class="card-lab" data-lab="csrf"></div>
     </article>
     <article class="panel" data-testid="card-idor" id="card-idor">
       <h2>IDOR／BOLA</h2>
       <div class="tags"><span>CWE-639</span><span>IDOR-001／002</span></div>
       <p>改訂單 ID 讀他人資料；Secure 驗擁有者。</p>
-      <p><a href="/api/vulnerable/orders/102">orders/102</a> · <a href="/docs/案例說明.html#idor">說明</a></p>
+      <p><a href="/docs/案例說明.html#idor">說明</a></p>
+      <div class="card-lab" data-lab="idor"></div>
+    </article>
+    <article class="panel" data-testid="card-scope" id="card-scope">
+      <h2>IDOR／BOLA 進階：角色 × 跨組別範圍控制</h2>
+      <div class="tags"><span>CWE-639</span><span>CWE-285</span><span>SCOPE-001～008</span></div>
+      <p>企業實務 <code>Policy＋Interceptor</code> 八步守門：由高到低角色階層、<code>notHigherSql</code> 排除高階帳號、白名單上線開關、防巢狀／底線／多值／MISMATCH。</p>
+      <p><a href="/docs/案例說明.html#scope">說明（含 Console 驗收腳本）</a></p>
+      <div class="card-lab" data-lab="scope"></div>
     </article>
     <article class="panel" data-testid="card-auth" id="card-auth">
       <h2>Broken Auth</h2>
       <div class="tags"><span>CWE-287</span><span>AUTH-001／002</span></div>
-      <p>弱密碼 <code>password</code>／可預測 Token。</p>
+      <p>弱密碼／可預測 Token。</p>
       <p><a href="/docs/案例說明.html#auth">說明</a></p>
+      <div class="card-lab" data-lab="auth"></div>
     </article>
     <article class="panel" data-testid="card-bac" id="card-bac">
       <h2>Access Control</h2>
       <div class="tags"><span>CWE-285</span><span>BAC-001／002</span></div>
       <p>管理 secrets 無角色 vs 需 ADMIN。</p>
-      <p><a href="/api/vulnerable/admin/secrets">vulnerable secrets</a></p>
+      <p><a href="/docs/案例說明.html#bac">說明</a></p>
+      <div class="card-lab" data-lab="bac"></div>
     </article>
     <article class="panel" data-testid="card-ssrf" id="card-ssrf">
       <h2>SSRF</h2>
       <div class="tags"><span>CWE-918</span><span>SSRF-001／002</span></div>
-      <p>任意 URL 抓取 vs 白名單 health。</p>
+      <p>任意 URL 抓取 vs 白名單本機靶 <code>/ok</code>。</p>
       <p><a href="/docs/案例說明.html#ssrf">說明</a></p>
+      <div class="card-lab" data-lab="ssrf"></div>
     </article>
     <article class="panel" data-testid="card-path" id="card-path">
       <h2>Path Traversal</h2>
       <div class="tags"><span>CWE-22</span><span>PATH-001／002</span></div>
       <p><code>../</code> 出界 vs 路徑 jail。</p>
       <p><a href="/docs/案例說明.html#path">說明</a></p>
+      <div class="card-lab" data-lab="path"></div>
     </article>
     <article class="panel" data-testid="card-cmd" id="card-cmd">
       <h2>Command Injection</h2>
       <div class="tags"><span>CWE-78</span><span>CMD-001／002</span></div>
       <p>shell 串接 vs 白名單。</p>
       <p><a href="/docs/案例說明.html#cmd">說明</a></p>
+      <div class="card-lab" data-lab="cmd"></div>
     </article>
     <article class="panel" data-testid="card-sde" id="card-sde">
       <h2>Sensitive Data</h2>
       <div class="tags"><span>CWE-200</span><span>SDE-001／002</span></div>
       <p>明文密碼 vs 遮罩 <code>***</code>。</p>
-      <p><a href="/api/vulnerable/profile?username=admin">vulnerable profile</a> · <a href="/api/secure/profile?username=admin">secure</a></p>
+      <p><a href="/docs/案例說明.html#sde">說明</a></p>
+      <div class="card-lab" data-lab="sde"></div>
     </article>
   </div>
-
-  <section class="panel try" data-testid="sqli-try">
-    <h2>動手：SQL Injection 對照</h2>
-    <label for="username">username（可改成注入字串）</label>
-    <input id="username" data-testid="input-username" type="text" value="admin' OR '1'='1" spellcheck="false" />
-    <div class="actions">
-      <button class="btn-vuln" type="button" id="btnVuln" data-testid="btn-vuln">呼叫 Vulnerable</button>
-      <button class="btn-secure" type="button" id="btnSecure" data-testid="btn-secure">呼叫 Secure</button>
-    </div>
-    <p class="sub">預期：Vulnerable 回 3 筆；Secure 回空陣列。</p>
-    <pre id="out" data-testid="out">尚未呼叫</pre>
-  </section>
 </main>
 <script>
-  const out = document.getElementById('out');
-  const input = document.getElementById('username');
-  async function callApi(path) {
-    const url = path + '?username=' + encodeURIComponent(input.value);
-    out.textContent = '請求中…\n' + url;
-    try {
-      const res = await fetch(url);
-      const text = await res.text();
-      let body; try { body = JSON.stringify(JSON.parse(text), null, 2); } catch { body = text; }
-      out.textContent = res.status + ' ' + res.statusText + '\n' + url + '\n\n' + body;
-    } catch (e) { out.textContent = '失敗：' + e; }
+  // XSS 預設勿寫字面 closing-script，否則會截斷本頁 script
+  const XSS_DEFAULT = "<scr" + "ipt>alert(1)</scr" + "ipt>";
+
+  function encNote(fields) {
+    return fields.map(function (f) {
+      return f.label + ' 原文：' + f.value + '\nURL 編碼：' + f.key + '=' + encodeURIComponent(f.value);
+    }).join('\n');
   }
-  document.getElementById('btnVuln').addEventListener('click', () => callApi('/api/vulnerable/users'));
-  document.getElementById('btnSecure').addEventListener('click', () => callApi('/api/secure/users'));
+
+  async function runFetch(outEl, title, url, opts, encodeNote) {
+    outEl.textContent = (encodeNote ? encodeNote + '\n\n' : '') + '請求中…\n' + url;
+    try {
+      const res = await fetch(url, opts || {});
+      const text = await res.text();
+      let body;
+      try { body = JSON.stringify(JSON.parse(text), null, 2); } catch { body = text; }
+      outEl.textContent =
+        (encodeNote ? encodeNote + '\n' : '')
+        + title + '\n' + url + '\n'
+        + res.status + ' ' + res.statusText + '\n\n' + body;
+    } catch (e) {
+      outEl.textContent = title + '\n失敗：' + e;
+    }
+  }
+
+  const labs = {
+    sqli: {
+      fields: [{ key: 'username', label: 'username', value: "admin' OR '1'='1", testid: 'input-username' }],
+      vulnTestId: 'btn-vuln',
+      secureTestId: 'btn-secure',
+      outTestId: 'out',
+      vuln: function (v, outEl) {
+        return runFetch(outEl, 'SQLI Vulnerable',
+          '/api/vulnerable/users?username=' + encodeURIComponent(v.username), null,
+          encNote([{ key: 'username', label: 'username', value: v.username }]));
+      },
+      secure: function (v, outEl) {
+        return runFetch(outEl, 'SQLI Secure',
+          '/api/secure/users?username=' + encodeURIComponent(v.username), null,
+          encNote([{ key: 'username', label: 'username', value: v.username }]));
+      }
+    },
+    xss: {
+      fields: [{ key: 'q', label: 'q', value: XSS_DEFAULT }],
+      vuln: function (v, outEl) {
+        return runFetch(outEl, 'XSS Vulnerable',
+          '/api/vulnerable/xss?q=' + encodeURIComponent(v.q), null,
+          encNote([{ key: 'q', label: 'q', value: v.q }]));
+      },
+      secure: function (v, outEl) {
+        return runFetch(outEl, 'XSS Secure',
+          '/api/secure/xss?q=' + encodeURIComponent(v.q), null,
+          encNote([{ key: 'q', label: 'q', value: v.q }]));
+      }
+    },
+    csrf: {
+      fields: [
+        { key: 'user', label: 'X-Demo-User', value: 'alice' },
+        { key: 'to', label: 'to', value: 'bob' },
+        { key: 'amount', label: 'amount', value: '1' }
+      ],
+      vuln: function (v, outEl) {
+        const body = { to: v.to, amount: Number(v.amount) };
+        return runFetch(outEl, 'CSRF Vulnerable', '/api/vulnerable/transfer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Demo-User': v.user },
+          body: JSON.stringify(body)
+        }, 'JSON 原文：' + JSON.stringify(body));
+      },
+      secure: async function (v, outEl) {
+        outEl.textContent = '請求 CSRF token…';
+        const tRes = await fetch('/api/secure/csrf-token', { headers: { 'X-Demo-User': v.user } });
+        const tJson = await tRes.json();
+        const token = tJson.csrfToken || tJson.token;
+        const body = { to: v.to, amount: Number(v.amount) };
+        return runFetch(outEl, 'CSRF Secure (+ token)', '/api/secure/transfer', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Demo-User': v.user,
+            'X-CSRF-TOKEN': token
+          },
+          body: JSON.stringify(body)
+        }, 'JSON 原文：' + JSON.stringify(body) + '\nX-CSRF-TOKEN：' + token);
+      }
+    },
+    idor: {
+      fields: [
+        { key: 'orderId', label: 'orderId', value: '102' },
+        { key: 'user', label: 'X-Demo-User（Secure）', value: 'alice' }
+      ],
+      vuln: function (v, outEl) {
+        return runFetch(outEl, 'IDOR Vulnerable',
+          '/api/vulnerable/orders/' + encodeURIComponent(v.orderId), null,
+          'orderId 原文：' + v.orderId);
+      },
+      secure: function (v, outEl) {
+        return runFetch(outEl, 'IDOR Secure',
+          '/api/secure/orders/' + encodeURIComponent(v.orderId),
+          { headers: { 'X-Demo-User': v.user } },
+          'orderId 原文：' + v.orderId + '\nX-Demo-User：' + v.user);
+      }
+    },
+    scope: {
+      fields: [
+        {
+          key: 'scenario', label: '劇本（切換跨組／高階／權限提升／巢狀／對照組）', type: 'select', value: 'cross-org',
+          options: [
+            { value: 'cross-org', label: '1. 跨組讀南區交易員 (id=206 → 403 OUT_OF_SCOPE)' },
+            { value: 'higher-role', label: '2. 讀同組高階帳號 (id=207 北區系統維運 → 403 OUT_OF_SCOPE)' },
+            { value: 'elevate-role', label: '3. 低階指派高階角色 (accountId=999999999, role=ROLE_ADMIN → 403 ROLE_NOT_ASSIGNABLE)' },
+            { value: 'cross-org-update', label: '4. 跨組改組織 (account.id=999999999, account.org.id=30 南區 → 403 ORG_NOT_ALLOWED)' },
+            { value: 'nested-underscore', label: '5. 巢狀／底線參數 (_account.org.isDel=true → 連 ADMIN 也擋 403 NESTED_BINDING)' },
+            { value: 'mismatch', label: '6. 雙來源 ID 不一致 (accountId=204＋南區 roleLinkId=306 → 403 MISMATCH)' },
+            { value: 'no-root', label: '7. 孤兒角色紀錄 (roleLinkId=309 無所屬帳號 → 403 NO_ROOT)' },
+            { value: 'control-ok', label: '8. 對照組：同組北區交易員 (id=204 → 200 正常放行)' },
+            { value: 'list-filter', label: '9. 列表篩選 ?role=ROLE_MEMBER (驗證不誤擋且排除高階帳號)' }
+          ]
+        },
+        { key: 'user', label: 'X-Demo-User（north_lead／hq_mgr／sys_admin）', value: 'north_lead' },
+        { key: 'role', label: 'X-Demo-Role（ROLE_TEAM_LEAD／ROLE_HQ_MANAGER／ROLE_ADMIN）', value: 'ROLE_TEAM_LEAD' },
+        { key: 'org', label: 'X-Demo-Org（NORTH／SOUTH／HQ）', value: 'NORTH' }
+      ],
+      vuln: function (v, outEl) {
+        const sc = v.scenario;
+        if (sc === 'elevate-role' || sc === 'mismatch' || sc === 'no-root') {
+          const body = sc === 'elevate-role'
+            ? 'accountId=999999999&role=ROLE_ADMIN'
+            : (sc === 'mismatch' ? 'accountId=204&roleLinkId=306&role=ROLE_MEMBER' : 'roleLinkId=309&role=ROLE_MEMBER');
+          return runFetch(outEl, 'Scope Vulnerable (assign-role)', '/api/vulnerable/scoped-accounts/assign-role', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body
+          }, '表單參數：' + body);
+        }
+        if (sc === 'cross-org-update' || sc === 'nested-underscore') {
+          const body = sc === 'cross-org-update'
+            ? 'account.id=999999999&account.org.id=30'
+            : 'account.id=999999999&_account.org.isDel=true';
+          return runFetch(outEl, 'Scope Vulnerable (update)', '/api/vulnerable/scoped-accounts/update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body
+          }, '表單參數：' + body);
+        }
+        const id = sc === 'higher-role' ? '207' : (sc === 'control-ok' ? '204' : '206');
+        return runFetch(outEl, 'Scope Vulnerable (detail)', '/api/vulnerable/scoped-accounts/' + id, null,
+          '目標 id：' + id + '（Vulnerable 無角色／組別檢查）');
+      },
+      secure: function (v, outEl) {
+        const sc = v.scenario;
+        const headers = {
+          'X-Requested-With': 'XMLHttpRequest',
+          'X-Demo-User': v.user,
+          'X-Demo-Role': v.role,
+          'X-Demo-Org': v.org
+        };
+        const who = '呼叫者：' + v.user + ' / ' + v.role + ' / ' + v.org;
+        if (sc === 'list-filter') {
+          return runFetch(outEl, 'Scope Secure (list ?role=ROLE_MEMBER)',
+            '/api/secure/scoped-accounts?role=ROLE_MEMBER', { headers: headers },
+            who + '\n驗證：filter 帶 role 不會被誤擋，且 207 高階帳號已排除');
+        }
+        if (sc === 'elevate-role' || sc === 'mismatch' || sc === 'no-root') {
+          const body = sc === 'elevate-role'
+            ? 'accountId=999999999&role=ROLE_ADMIN'
+            : (sc === 'mismatch' ? 'accountId=204&roleLinkId=306&role=ROLE_MEMBER' : 'roleLinkId=309&role=ROLE_MEMBER');
+          return runFetch(outEl, 'Scope Secure (assign-role)', '/api/secure/scoped-accounts/assign-role', {
+            method: 'POST',
+            headers: Object.assign({ 'Content-Type': 'application/x-www-form-urlencoded' }, headers),
+            body: body
+          }, who + '\n表單參數：' + body);
+        }
+        if (sc === 'cross-org-update' || sc === 'nested-underscore') {
+          const body = sc === 'cross-org-update'
+            ? 'account.id=999999999&account.org.id=30'
+            : 'account.id=999999999&_account.org.isDel=true';
+          return runFetch(outEl, 'Scope Secure (update)', '/api/secure/scoped-accounts/update', {
+            method: 'POST',
+            headers: Object.assign({ 'Content-Type': 'application/x-www-form-urlencoded' }, headers),
+            body: body
+          }, who + '\n表單參數：' + body);
+        }
+        const id = sc === 'higher-role' ? '207' : (sc === 'control-ok' ? '204' : '206');
+        return runFetch(outEl, 'Scope Secure (detail)', '/api/secure/scoped-accounts/' + id,
+          { headers: headers }, who + '\n目標 id：' + id);
+      }
+    },
+    auth: {
+      fields: [
+        { key: 'username', label: 'username', value: 'alice' },
+        { key: 'password', label: 'password', value: 'password' }
+      ],
+      vuln: function (v, outEl) {
+        const body = { username: v.username, password: v.password };
+        return runFetch(outEl, 'Auth Vulnerable', '/api/vulnerable/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        }, 'JSON 原文：' + JSON.stringify(body));
+      },
+      secure: function (v, outEl) {
+        const body = { username: v.username, password: v.password };
+        return runFetch(outEl, 'Auth Secure', '/api/secure/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        }, 'JSON 原文：' + JSON.stringify(body));
+      }
+    },
+    bac: {
+      fields: [{ key: 'role', label: 'X-Demo-Role（Secure）', value: 'USER' }],
+      vuln: function (_v, outEl) {
+        return runFetch(outEl, 'BAC Vulnerable', '/api/vulnerable/admin/secrets', null,
+          'Vulnerable 不需角色標頭');
+      },
+      secure: function (v, outEl) {
+        return runFetch(outEl, 'BAC Secure', '/api/secure/admin/secrets', {
+          headers: { 'X-Demo-Role': v.role }
+        }, 'X-Demo-Role 原文：' + v.role + '（可改 ADMIN）');
+      }
+    },
+    ssrf: {
+      fields: [
+        { key: 'vulnUrl', label: 'Vulnerable url', value: '' },
+        { key: 'secureUrl', label: 'Secure url', value: 'http://127.0.0.1:8100/actuator/health' }
+      ],
+      vuln: async function (v, outEl) {
+        let u = v.vulnUrl;
+        if (!u) {
+          const info = await (await fetch('/api/demo/ssrf-target')).json();
+          u = info.url;
+          const inp = document.querySelector('[data-lab-field="ssrf.vulnUrl"]');
+          if (inp) { inp.value = u; inp.dispatchEvent(new Event('input')); }
+        }
+        return runFetch(outEl, 'SSRF Vulnerable',
+          '/api/vulnerable/fetch?url=' + encodeURIComponent(u), null,
+          encNote([{ key: 'url', label: 'url', value: u }]));
+      },
+      secure: function (v, outEl) {
+        return runFetch(outEl, 'SSRF Secure',
+          '/api/secure/fetch?url=' + encodeURIComponent(v.secureUrl), null,
+          encNote([{ key: 'url', label: 'url', value: v.secureUrl }]));
+      }
+    },
+    path: {
+      fields: [{ key: 'name', label: 'name', value: '../secret-outside.txt' }],
+      vuln: function (v, outEl) {
+        return runFetch(outEl, 'Path Vulnerable',
+          '/api/vulnerable/files?name=' + encodeURIComponent(v.name), null,
+          encNote([{ key: 'name', label: 'name', value: v.name }]));
+      },
+      secure: function (v, outEl) {
+        return runFetch(outEl, 'Path Secure',
+          '/api/secure/files?name=' + encodeURIComponent(v.name), null,
+          encNote([{ key: 'name', label: 'name', value: v.name }]));
+      }
+    },
+    cmd: {
+      fields: [{ key: 'text', label: 'text', value: 'hi & echo PWNED' }],
+      vuln: function (v, outEl) {
+        return runFetch(outEl, 'Cmd Vulnerable',
+          '/api/vulnerable/echo?text=' + encodeURIComponent(v.text), null,
+          encNote([{ key: 'text', label: 'text', value: v.text }]));
+      },
+      secure: function (v, outEl) {
+        return runFetch(outEl, 'Cmd Secure',
+          '/api/secure/echo?text=' + encodeURIComponent(v.text), null,
+          encNote([{ key: 'text', label: 'text', value: v.text }]));
+      }
+    },
+    sde: {
+      fields: [{ key: 'username', label: 'username', value: 'admin' }],
+      vuln: function (v, outEl) {
+        return runFetch(outEl, 'SDE Vulnerable',
+          '/api/vulnerable/profile?username=' + encodeURIComponent(v.username), null,
+          encNote([{ key: 'username', label: 'username', value: v.username }]));
+      },
+      secure: function (v, outEl) {
+        return runFetch(outEl, 'SDE Secure',
+          '/api/secure/profile?username=' + encodeURIComponent(v.username), null,
+          encNote([{ key: 'username', label: 'username', value: v.username }]));
+      }
+    }
+  };
+
+  Object.keys(labs).forEach(function (id) {
+    const lab = labs[id];
+    const mount = document.querySelector('[data-lab="' + id + '"]');
+    if (!mount) return;
+
+    const fieldsWrap = document.createElement('div');
+    fieldsWrap.className = 'lab-fields';
+    const inputs = {};
+
+    lab.fields.forEach(function (f) {
+      const box = document.createElement('div');
+      const labEl = document.createElement('label');
+      labEl.textContent = f.type === 'select' ? f.label : (f.label + '（原文，可改）');
+      let inp;
+      if (f.type === 'select') {
+        inp = document.createElement('select');
+        (f.options || []).forEach(function (opt) {
+          const o = document.createElement('option');
+          o.value = opt.value;
+          o.textContent = opt.label;
+          if (opt.value === f.value) o.selected = true;
+          inp.appendChild(o);
+        });
+      } else {
+        inp = document.createElement('input');
+        inp.type = 'text';
+        inp.value = f.value;
+        inp.spellcheck = false;
+      }
+      inp.dataset.labField = id + '.' + f.key;
+      if (f.testid) inp.setAttribute('data-testid', f.testid);
+      box.appendChild(labEl);
+      box.appendChild(inp);
+      if (f.type !== 'select') {
+        const enc = document.createElement('div');
+        enc.className = 'lab-enc';
+        function refreshEnc() {
+          enc.textContent = 'URL 編碼：' + f.key + '=' + encodeURIComponent(inp.value);
+        }
+        inp.addEventListener('input', refreshEnc);
+        refreshEnc();
+        box.appendChild(enc);
+      }
+      fieldsWrap.appendChild(box);
+      inputs[f.key] = inp;
+    });
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+    const outEl = document.createElement('pre');
+    outEl.textContent = '改參數後按 Vulnerable／Secure';
+    if (lab.outTestId) outEl.setAttribute('data-testid', lab.outTestId);
+    else outEl.setAttribute('data-testid', 'lab-out-' + id);
+
+    function readValues() {
+      const v = {};
+      Object.keys(inputs).forEach(function (k) { v[k] = inputs[k].value; });
+      return v;
+    }
+
+    const bv = document.createElement('button');
+    bv.className = 'btn-vuln trace-box';
+    bv.type = 'button';
+    bv.textContent = 'Vulnerable';
+    bv.setAttribute('data-trace', 'action:' + id + '-vuln');
+    bv.setAttribute('data-testid', lab.vulnTestId || ('lab-' + id + '-vuln'));
+    bv.addEventListener('click', function () { lab.vuln(readValues(), outEl); });
+
+    const bs = document.createElement('button');
+    bs.className = 'btn-secure trace-box';
+    bs.type = 'button';
+    bs.textContent = 'Secure';
+    bs.setAttribute('data-trace', 'action:' + id + '-secure');
+    bs.setAttribute('data-testid', lab.secureTestId || ('lab-' + id + '-secure'));
+    bs.addEventListener('click', function () { lab.secure(readValues(), outEl); });
+
+    actions.appendChild(bv);
+    actions.appendChild(bs);
+    mount.appendChild(fieldsWrap);
+    mount.appendChild(actions);
+    mount.appendChild(outEl);
+  });
+
+  fetch('/api/demo/ssrf-target').then(function (r) { return r.json(); }).then(function (info) {
+    const inp = document.querySelector('[data-lab-field="ssrf.vulnUrl"]');
+    if (inp && !inp.value) {
+      inp.value = info.url;
+      inp.dispatchEvent(new Event('input'));
+    }
+  }).catch(function () {});
+</script>
+<script type="module">
+  /**
+   * 【職責】十議題鈕 hover 顯示程式進入點 tooltip（EOS 機制 4／C5 必做）。
+   * 【概念】唯一對照表 /code-trace.json；滑過 [data-trace] 顯示入口徽章、入口中文、每格 Class.method＋中文。
+   */
+  import { buildTrace, expectedTraceKeys } from './sqli-trace.js';
+
+  let tipEl = null;
+  let hideTimer = null;
+  let currentEl = null;
+  let traces = null;
+  let glossary = {};
+
+  function cancelHide() {
+    if (hideTimer) clearTimeout(hideTimer);
+    hideTimer = null;
+  }
+
+  function hideTip() {
+    cancelHide();
+    hideTimer = setTimeout(() => {
+      if (tipEl) tipEl.hidden = true;
+      tipEl?.removeAttribute('data-trace-key');
+      document.querySelectorAll('[data-trace].is-hot').forEach((n) => n.classList.remove('is-hot'));
+      currentEl = null;
+    }, 150);
+  }
+
+  function esc(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderTipHtml(model) {
+    const steps = (model.steps || []).map((s) =>
+      `<li title="${esc(s.ref)}">
+        <span class="trace-layer layer-${esc(s.layer)}">${esc(s.layer)}</span>
+        <span class="trace-step"><code>${esc(s.label)}</code>${
+          s.zh ? `<small class="trace-step-zh">${esc(s.zh)}</small>` : ''
+        }</span>
+      </li>`
+    ).join('');
+    return `<div class="trace-tip-title">程式進入點 · <code>${esc(model.key)}</code></div>
+      <div class="trace-head">
+        <span class="trace-kind kind-${esc(model.kind)}">${esc(model.kindZh)}</span>
+        <code>${esc(model.entry)}</code>
+      </div>
+      ${model.entryZh ? `<div class="trace-entry-zh">${esc(model.entryZh)}</div>` : ''}
+      <ol class="trace-chain">${steps}</ol>
+      <div class="trace-zh">${esc(model.zh)}</div>`;
+  }
+
+  function showTipFor(el) {
+    if (!traces) return;
+    const model = buildTrace(traces, el.dataset.trace, glossary);
+    if (!model) return;
+    cancelHide();
+    if (!tipEl) {
+      tipEl = document.createElement('div');
+      tipEl.className = 'trace-tip';
+      tipEl.setAttribute('data-testid', 'trace-tip');
+      tipEl.setAttribute('role', 'tooltip');
+      tipEl.addEventListener('mouseenter', cancelHide);
+      tipEl.addEventListener('mouseleave', hideTip);
+      document.body.appendChild(tipEl);
+    }
+    tipEl.innerHTML = renderTipHtml(model);
+    tipEl.setAttribute('data-trace-key', model.key);
+    tipEl.hidden = false;
+    document.querySelectorAll('[data-trace].is-hot').forEach((n) => n.classList.remove('is-hot'));
+    el.classList.add('is-hot');
+    currentEl = el;
+
+    const r = el.getBoundingClientRect();
+    const width = Math.min(440, window.innerWidth - 16);
+    tipEl.style.width = width + 'px';
+    tipEl.classList.remove('above');
+    tipEl.style.left = Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) + 'px';
+    tipEl.style.top = (r.bottom + 6) + 'px';
+    tipEl.style.maxHeight = '';
+    requestAnimationFrame(() => {
+      const h = tipEl.offsetHeight || 0;
+      const above = r.bottom + h > window.innerHeight - 8 && r.top > h + 14;
+      if (above) {
+        tipEl.classList.add('above');
+        tipEl.style.top = (r.top - 6) + 'px';
+        tipEl.style.maxHeight = Math.max(120, r.top - 14) + 'px';
+      } else {
+        tipEl.style.maxHeight = Math.max(120, window.innerHeight - r.bottom - 14) + 'px';
+      }
+    });
+  }
+
+  fetch('/code-trace.json', { cache: 'no-store' })
+    .then((r) => {
+      if (!r.ok) throw new Error('code-trace HTTP ' + r.status);
+      return r.json();
+    })
+    .then((json) => {
+      traces = json.traces || {};
+      glossary = { entries: json.entries || {}, methods: json.methods || {} };
+      const keysOnPage = [...document.querySelectorAll('[data-trace]')]
+        .map((el) => el.getAttribute('data-trace'));
+      const missing = expectedTraceKeys().filter((k) => !keysOnPage.includes(k));
+      if (missing.length) console.warn('[code-trace] 畫面缺 data-trace:', missing);
+
+      document.addEventListener('mouseover', (e) => {
+        const el = e.target.closest?.('[data-trace]');
+        if (!el) return;
+        if (el !== currentEl) showTipFor(el);
+        else cancelHide();
+      });
+      document.addEventListener('mouseout', (e) => {
+        const el = e.target.closest?.('[data-trace]');
+        if (!el || el !== currentEl) return;
+        if (el.contains(e.relatedTarget)) return;
+        hideTip();
+      });
+      window.addEventListener('scroll', (e) => {
+        if (tipEl && tipEl.contains(e.target)) return;
+        if (tipEl) tipEl.hidden = true;
+        currentEl = null;
+      }, true);
+    })
+    .catch((err) => console.warn('[code-trace] load failed', err));
 </script>
 </body>
 </html>

@@ -16,11 +16,12 @@
 - 驗證入口：`.\scripts\check.ps1`
 - 本機 Demo：`bootRun` → http://localhost:8100/
 - Vulnerable 套件刻意 SQL 拼接；Secure 必須參數化
+- **hover tip（必做 · C5）：** `code-trace.json`＋每鈕 `data-trace`；`presentation=off` 不免除
 
 ## 本專案專屬
 
-- Domain: SQL Injection Lab（Vulnerable vs Secure）
-- Case：見 `docs/testing.md`
+- Domain: OWASP Security Demo Lab（Vulnerable vs Secure）
+- Case：見 `docs/testing.md`（含 TRACE-001）
 
 ## 註解深度
 - comment_verbosity: **detailed**
