@@ -1,0 +1,85 @@
+# Security Scan — TradingSQLInJection（OWASP 刻意弱點靶場）
+# 【職責】在 CI 上跑 SAST（CodeQL）與 Secret 掃描（gitleaks），產出可審閱的報告。
+# 【技巧】
+#   - 自動觸發預設關閉：與 TradingPayment 同樣，需 repo variable EOS_CI_ENABLED=true 才會執行；
+#     手動 workflow_dispatch 也受同一閘門控制（零 side effect）。
+#   - CodeQL 用 build-mode: manual，由我們自己的 Gradle 指令編譯，避免 autobuild 猜錯建置方式。
+#   - Gradle Wrapper 在 Linux runner 要有執行權限；本檔第一步明確 chmod +x，不依賴 git 的 mode。
+# 【概念】
+#   - 本靶場「刻意」含 SQL 注入等弱點，所以 CodeQL 一定會報出高風險；本 workflow 只產報告，不設 Quality Gate 擋 Merge。
+#     Quality Gate 在弱點知識庫（VulnKnowledgeService）做，且靶場標 lab_fixture 不計入閘門。
+#   - SCA（依賴掃描）與 DAST（ZAP）未放進本檔：SCA 需要 NVD API key，DAST 需要已啟動的應用程式，兩者另行規劃。
+#   - 權限採最小化：contents 只讀；security-events 只在需要上傳 Code Scanning 時寫入。
+
+name: security-scan
+
+on:
+  workflow_dispatch:
+  # pull_request:   # 團隊運作時再取消註解，並確認 EOS_CI_ENABLED=true
+  #   branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  codeql:
+    name: SAST · CodeQL（Java／Kotlin）
+    if: ${{ vars.EOS_CI_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write   # 上傳 SARIF 到 Code Scanning
+      actions: read           # 私有 repo 讀取 workflow 執行資訊所需
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java-kotlin
+          build-mode: manual
+
+      - name: Build for CodeQL（Gradle Wrapper）
+        run: |
+          chmod +x ./gradlew
+          ./gradlew classes --no-daemon --no-build-cache
+
+      - name: Analyze CodeQL
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:java-kotlin"
+          output: ${{ runner.temp }}/codeql-results
+
+      - name: Keep SARIF as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codeql-sarif
+          path: ${{ runner.temp }}/codeql-results
+          retention-days: 14
+
+  secrets:
+    name: Secret · gitleaks
+    if: ${{ vars.EOS_CI_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout（完整歷史，才掃得到過去 commit）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks（設定檔 .gitleaks.toml 自動讀取）
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -3,6 +3,8 @@
 
 .*
 !.gitignore
+!.github/
+!.gitleaks.toml
 
 build/
 out/

@@ -1,0 +1,20 @@
+# gitleaks 設定（TradingSQLInJection）
+# 【職責】沿用 gitleaks 預設規則，只放行「靶場刻意保留的 LAB-FIXTURE 虛構值」。
+# 【技巧】allowlist 用 regexes 精準匹配字串，不用整個目錄放行；若用 paths 放行 src/main，
+#         日後真的誤貼的金鑰也會被忽略，風險比誤報更大。
+# 【概念】LAB-FIXTURE（EOS security.md §機密與 .env SOP · C 級）＝刻意弱點、虛構值、不走 .env、禁止公開部署。
+#         這些值會出現在 data.sql、測試、說明文件與靶場回應中，是教學必要內容。
+# 注意：本檔未經 gitleaks 實測，首次 CI 跑完後要檢視報告，確認沒有誤放行真機密。
+
+title = "TradingSQLInJection gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "靶場 LAB-FIXTURE：刻意弱點的虛構帳密與秘密字串（非真實機密）"
+regexes = [
+  '''TOP-SECRET-DEMO''',
+  '''\{noop-demo\}[A-Za-z0-9_-]+''',
+  '''\b(admin123|alice-pass|bob-pass)\b''',
+]
